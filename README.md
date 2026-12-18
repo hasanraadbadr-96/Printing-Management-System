@@ -1,80 +1,37 @@
-Smart Printing House Management System 🖨️
+# Etezan Printing Management System
 
-An advanced, event-driven desktop application tailored for printing businesses. Built with C# (.NET) using a 3-Tier Architecture, this system automates the entire lifecycle of printing orders—from reception to delivery—integrated with WhatsApp for real-time notifications.
+**C# · Windows Forms · SQL Server**  
+Desktop software for managing print orders, materials and customer balances.
 
-🚀 Key Features
-1. Smart Workflow & Task Management
-Automated Task Queue: Upon login, an interactive dashboard instantly populates with "Incomplete Orders," prioritizing tasks based on deadlines.
+I founded Etezan Printing in Basra. One question from the shop shaped this application: **Which job needs attention next?** The dashboard brings unfinished orders and their deadlines together so the operator can decide what to print first.
 
-Time Tracking: Real-time calculation of remaining time for each order, helping operators manage priorities efficiently.
+## Follow an order through the code
 
-Order Status Lifecycle: Full tracking from "Pending" -> "In Progress" -> "Completed," with strict validation rules.
+| Question | Where to look |
+| --- | --- |
+| How does the operator see time left on active jobs? | [Active orders form](./forms%20And%20Contrls/Orders/From/frmActiveOrdersWithRemainingTime.cs) — list refresh, order details and WhatsApp actions |
+| What information travels with an order event? | [Order notifier](./forms%20And%20Contrls/GlobalClasses/clsOrderNotifier.cs) — the event data includes order ID, product, price and delivery details |
 
-2. WhatsApp Integration & Notifications 📲
-Customer Updates: The system automatically triggers WhatsApp messages to clients when:
+## A typical print job
 
-An order starts processing ("Work in Progress").
+1. **Queue the order.** The operator checks pending work and the time remaining before delivery.
+2. **Start production.** The order moves into progress. Material usage is calculated from the job settings, and low stock triggers an alert.
+3. **Notify the customer.** WhatsApp updates cover production and completion. The operator can generate an invoice image with `System.Drawing`, save a local copy and share it.
+4. **Follow up on payment.** Outstanding balances stay visible for monthly reminders. Managers can receive overdue payment alerts.
 
-An order is finished ("Completed").
+## Architecture
 
-Admin Alerts: Critical alerts (e.g., Low Stock, Overdue Debts) are sent directly to the manager's WhatsApp.
+| Layer | Responsibility |
+| --- | --- |
+| Presentation | WinForms screens, filtering, context menus and order timers |
+| Business logic | Status transitions, stock calculations and notification events |
+| Data access | Reading and writing business records in SQL Server |
 
-3. Advanced Digital Invoicing (Text-to-Image) 🧾
-Dynamic Generation: Utilizes System.Drawing to convert invoice data (text) into a secure image format instantly.
+The desktop client stores display preferences locally and uses Windows Event Viewer for runtime diagnostics. Access logs track sign-ins and permissions.
 
-Smart Delivery: The generated invoice image (containing details + QR code for Instagram) is automatically saved to the local desktop and sent to the client via WhatsApp via a single click.
+## Roadmap
 
-4. Inventory & Logic-Based Stock Control 📦
-Auto-Deduction Logic: Every print job automatically deducts raw materials from the inventory based on configured formulas.
+- [ ] Move selected SQL queries into stored procedures.
+- [ ] Add language switching between Arabic and English.
 
-Low Stock Warnings: Proactive popup alerts + Admin WhatsApp messages when materials hit a specific threshold (e.g., "Paper stock critical").
-
-5. Financial & Debt Management
-Debt Tracker: Dedicated module for tracking client debts with monthly due-date reminders.
-
-Error Logging: Integrated with Windows Event Viewer to log runtime errors and bugs for simpler debugging and maintenance.
-
-🛠️ Technical Architecture & Stack
-I designed this project to simulate enterprise-level software standards:
-
-Architecture: 3-Tier Architecture (Presentation Layer, Business Logic Layer, Data Access Layer) ensuring separation of concerns.
-
-Design Patterns: Applied Event-Driven Programming and Singleton Pattern for resource management.
-
-Database: SQL Server (Currently upgrading to T-SQL Stored Procedures for performance).
-
-Persistence: User settings (Themes/Colors) are serialized and saved locally via Windows Registry/Settings.
-
-File Handling: Automated local file management for archiving invoices.
-
-Language: C# (WinForms).
-
-📸 Project Screenshots
-1. Main Dashboard & Navigation
-The central hub for managing modules, featuring a clear sidebar and quick access icons.
-
-2. Order Management Grid
-A comprehensive view of all orders with filtering options and quick-action buttons.
-
-3. Workflow Context Menu
-Right-click functionality to execute orders, send WhatsApp updates, or cancel requests instantly.
-
-4. Smart Digital Invoice
-Auto-generated, high-quality invoice image with embedded QR code, ready for WhatsApp sharing.
-
-5. Automated Local Archiving
-System automatically creates and organizes invoice image files in a dedicated local folder for offline record-keeping.
-
-6. Inventory & Stock Alerts
-Intelligent logic that warns the user (and Admin via WhatsApp) when material stock hits zero.
-
-7. Time Estimation Logic
-System calculates and displays precise remaining time for order completion.
-
-8. Security & Access Logs
-Detailed audit logs tracking user logins, permissions, and access times for security.
-
-🔮 Future Roadmap
-[ ] Migrating raw SQL queries to T-SQL Stored Procedures.
-
-[ ] Adding Localization support (Dynamic Arabic/English UI switching).
+**Hasan Raad Badr** · [GitHub](https://github.com/hasanraadbadr-96)
